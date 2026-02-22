@@ -1,0 +1,28 @@
+name: CI Cache Workflow
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache dependencies
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/demo
+          key: cache-8ccdcfe
+
+      - name: Prime cache directory
+        run: |
+          mkdir -p ~/.cache/demo
+          echo "Cached at $(date)" > ~/.cache/demo/timestamp.txt
+
+      - name: prime-cache-8ccdcfe
+        run: echo "Cache hit? ${{ steps.cache.outputs.cache-hit }}"
